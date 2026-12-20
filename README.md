@@ -1,6 +1,6 @@
 # k-doc-commonmark
 
-K0255 · 扩展渲染 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0255 · 扩展渲染 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CommonMark 子集渲染器，支持 1..6 级标题 (#)、无序列表 (- )、围栏代码块 (```) 与 HTML 转义，拒绝未闭合代码块。
 
@@ -11,7 +11,7 @@ CommonMark 子集渲染器，支持 1..6 级标题 (#)、无序列表 (- )、围
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import doc_commonmark;`：
 
 ```sh
-k add kense-labs/k-doc-commonmark --version "^0.1.0"
+k add kense-labs/k-doc-commonmark --version "^0.1.1"
 k lock
 k audit
 ```
