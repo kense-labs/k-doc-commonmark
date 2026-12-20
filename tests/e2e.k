@@ -13,5 +13,14 @@ fn main() {
 
     var r2 = doc_commonmark::RenderOut { .. };
     assert(doc_commonmark::render_markup("####### too deep", r2) == 2);
+
+    // CRLF, blank line, paragraph, output overflow & diagnostics
+    assert(doc_commonmark::render_markup("# H\r\n\nplain text\r\n", r2) == 0 && r2.html[..] == "<h1>H</h1><p>plain text</p>");
+    var big: u8[>..] = [];
+    for i in 520 { big.push(97); }
+    assert(doc_commonmark::render_markup(big[..], r2) == 3);
+    assert(doc_commonmark::commonmark_diagnostic(0) == "ok");
+    assert(doc_commonmark::commonmark_diagnostic(2) == "invalid_heading_level");
+    assert(doc_commonmark::commonmark_diagnostic(3) == "output_overflow");
     print("E2E OK");
 }
