@@ -1,4 +1,4 @@
-namespace core;
+namespace doc_commonmark_core;
 
 import std;
 

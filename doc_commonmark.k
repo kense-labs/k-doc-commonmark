@@ -1,7 +1,7 @@
 namespace doc_commonmark;
 
 import std;
-import .internal.core;
+import .internal.doc_commonmark_core;
 
 struct RenderOut {
     html:        u8[..511] = "",
@@ -45,14 +45,14 @@ fn render_markup(md: const u8[:], out: RenderOut&) -> i64 {
             continue;
         }
         if in_fence {
-            core::append_escaped(buf, line);
+            doc_commonmark_core::append_escaped(buf, line);
             buf.push(10);
             continue;
         }
         if line.len == 0 {
             continue;
         }
-        let h = core::count_hashes(line);
+        let h = doc_commonmark_core::count_hashes(line);
         if h > 0 && h < line.len && line[h] == 32 {
             if h > 6 {
                 return 2;
@@ -61,18 +61,18 @@ fn render_markup(md: const u8[:], out: RenderOut&) -> i64 {
             buf.append("<h");
             buf.push(lvl);
             buf.push(62);
-            core::append_escaped(buf, line[h + 1..]);
+            doc_commonmark_core::append_escaped(buf, line[h + 1..]);
             buf.append("</h");
             buf.push(lvl);
             buf.push(62);
             headings += 1;
         } else if starts_with(line, "- ") {
             buf.append("<li>");
-            core::append_escaped(buf, line[2..]);
+            doc_commonmark_core::append_escaped(buf, line[2..]);
             buf.append("</li>");
         } else {
             buf.append("<p>");
-            core::append_escaped(buf, line);
+            doc_commonmark_core::append_escaped(buf, line);
             buf.append("</p>");
         }
     }
