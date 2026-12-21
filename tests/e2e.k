@@ -22,5 +22,17 @@ fn main() {
     assert(doc_commonmark::commonmark_diagnostic(0) == "ok");
     assert(doc_commonmark::commonmark_diagnostic(2) == "invalid_heading_level");
     assert(doc_commonmark::commonmark_diagnostic(3) == "output_overflow");
+    var esc = str("");
+    doc_commonmark::escape_html("a < b & c > d", esc);
+    assert(esc == "a &lt; b &amp; c &gt; d");
+    let sample = "# Title\n- item\n```\ncode\n```";
+    assert(doc_commonmark::count_headings(sample) == 1);
+    assert(doc_commonmark::count_code_blocks(sample) == 1);
+    assert(doc_commonmark::is_valid_commonmark(sample));
+    assert(!doc_commonmark::is_valid_commonmark("```\nunclosed"));
+    assert(!doc_commonmark::is_valid_commonmark("####### bad"));
+    var plain = str("");
+    doc_commonmark::strip_markup(sample, plain);
+    assert(plain == "Title\nitem\ncode");
     print("E2E OK");
 }

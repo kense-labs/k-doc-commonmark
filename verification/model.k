@@ -35,4 +35,14 @@ fn main() {
             }
         }
     }
+    let sample = "# H\n- a\n```\nc\n```";
+    var esc = str(""); doc_commonmark::escape_html("x<y", esc);
+    var plain = str(""); doc_commonmark::strip_markup(sample, plain);
+    let ok_api = esc == "x&lt;y"
+        && doc_commonmark::count_headings(sample) == 1
+        && doc_commonmark::count_code_blocks(sample) == 1
+        && doc_commonmark::is_valid_commonmark(sample)
+        && !doc_commonmark::is_valid_commonmark("```\nx")
+        && plain == "H\na\nc";
+    law(idx, true, ok_api, ok_api);
 }

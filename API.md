@@ -3,8 +3,13 @@
 建议导入名为 `doc_commonmark`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-render_markup(input, options) -> Result
-commonmark_diagnostic(error) -> Diagnostic
+render_markup(md, out) -> i64
+escape_html(src, out) -> void
+count_headings(md) -> i64
+count_code_blocks(md) -> i64
+is_valid_commonmark(md) -> bool
+strip_markup(md, out) -> void
+commonmark_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

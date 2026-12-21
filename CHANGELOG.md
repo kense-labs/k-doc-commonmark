@@ -2,6 +2,11 @@
 
 All notable changes to `k-doc-commonmark` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `escape_html`, `count_headings`, `count_code_blocks`, `is_valid_commonmark`, and `strip_markup` public APIs with E2E tests and verification model coverage.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
