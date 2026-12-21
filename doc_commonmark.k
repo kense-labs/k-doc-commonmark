@@ -9,7 +9,7 @@ struct RenderOut {
     code_blocks: i64       = 0,
 }
 
-fn commonmark_diagnostic(rc: i64) -> const u8[:] {
+inline fn commonmark_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";
     }
@@ -31,7 +31,7 @@ fn render_markup(md: const u8[:], out: RenderOut&) -> i64 {
     for raw in split(md, '\n') {
         var line = raw;
         if line.len > 0 && line[line.len - 1] == 13 {
-            line = line[..line.len - 1];
+            line = doc_commonmark_core::_k_sub(line[..], 0, line.len - 1);
         }
         if starts_with(line, "```") {
             if !in_fence {
@@ -61,14 +61,14 @@ fn render_markup(md: const u8[:], out: RenderOut&) -> i64 {
             buf.append("<h");
             buf.push(lvl);
             buf.push(62);
-            doc_commonmark_core::append_escaped(buf, line[h + 1..]);
+            doc_commonmark_core::append_escaped(buf, doc_commonmark_core::_k_sub(line[..], h + 1, line.len));
             buf.append("</h");
             buf.push(lvl);
             buf.push(62);
             headings += 1;
         } else if starts_with(line, "- ") {
             buf.append("<li>");
-            doc_commonmark_core::append_escaped(buf, line[2..]);
+            doc_commonmark_core::append_escaped(buf, doc_commonmark_core::_k_sub(line[..], 2, line.len));
             buf.append("</li>");
         } else {
             buf.append("<p>");
